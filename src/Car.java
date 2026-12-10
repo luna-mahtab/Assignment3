@@ -7,11 +7,11 @@ public abstract class Car implements Movable {
     private final String modelName;
     private double x = 0;
     private double y = 0;
-    private int direction = 0;
+    private int direction = 2;
     private final int width;
     private final int height;
 
-    public Car(int doors, double power, Color clr, String mode, int width, int height) {
+    public Car(int doors, double power, Color clr, String model, int width, int height) {
         this.nrDoors = doors;
         this.enginePower = power;
         this.color = clr;

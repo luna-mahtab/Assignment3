@@ -5,7 +5,7 @@ public class Saab95 extends Car implements Turbo{
     private boolean turboOn;
 
     public Saab95() {
-        super(2, 125, Color.red, "Saab95");
+        super(2, 125, Color.red, "Saab95", 100, 60);
         turboOn = false;
         stopEngine();
     }

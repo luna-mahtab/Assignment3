@@ -24,13 +24,24 @@ public class CarModel {
             int x = (int) Math.round(car.getX());
             int y = (int) Math.round(car.getY());
 
-            int panelWidth = frame.drawPanel.getWidth();
-            int panelHeight = frame.drawPanel.getHeight();
+            int panelWidth = worldWidth;
+            int panelHeight = worldHeight;
 
-            int carWidth;
-            int carHeight;
+            int carWidth = car.getWidth();
+            int carHeight = car.getHeight();
 
+            if (x < 0 || x > panelWidth - carWidth
+                    || y < 0 || y > panelHeight - carHeight) {
+                car.stopEngine();
+                x = Math.max(0, Math.min(x, panelWidth - carWidth));
+                y = Math.max(0, Math.min(y, panelHeight - carHeight));
+                car.setPosition(x, y);
+                car.turnRight();
+                car.turnRight();
+                car.startEngine();
+            }
         }
+    }
 
 
     void gas(int amount) {
