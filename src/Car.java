@@ -1,23 +1,36 @@
 import java.awt.*;
 public abstract class Car implements Movable {
-    private int nrDoors;
-    private double enginePower;
+    private final int nrDoors;
+    private final double enginePower;
     private double currentSpeed;
     private Color color;
-    private String modelName;
+    private final String modelName;
     private double x = 0;
     private double y = 0;
-    private int direction = 0;
+    private int direction = 2;
+    private final int width;
+    private final int height;
 
-    public Car(int doors, double power, Color clr, String model) {
+    public Car(int doors, double power, Color clr, String model, int width, int height) {
         this.nrDoors = doors;
         this.enginePower = power;
         this.color = clr;
         this.modelName = model;
+        this.width = width;
+        this.height = height;
     }
 
     public String getModelName() {
+
         return modelName;
+    }
+
+    public int getWidth(){
+        return width;
+    }
+
+    public int getHeight(){
+        return height;
     }
 
     public void setPosition(double x, double y) {

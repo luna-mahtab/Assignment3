@@ -3,29 +3,21 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
-// This panel represents the animated part of the view with the car images.
+import java.util.ArrayList;
 
 public class DrawPanel extends JPanel {
+// This panel represents the animated part of the view with the car images.
+    private ArrayList<Car> cars = new ArrayList<>();
+    public void setCars(ArrayList<Car> cars){
+        this.cars = cars;
+    }
+
     // Just a single image, TODO: Generalize
     BufferedImage volvoImage;
     // To keep track of a single car's position
-    Point volvoPoint = new Point();
 
     BufferedImage saabImage;
-    Point saabPoint = new Point();
 
-    // TODO: Make this general for all cars
-    void moveit(int x, int y, String modelName) {
-        if (modelName.equals("Volvo240")) {
-            volvoPoint.x = x;
-            volvoPoint.y = y;
-        }
-        else if (modelName.equals("Saab95")){
-            saabPoint.x = x;
-            saabPoint.y = y;
-        }
-    }
 
     // Initializes the panel and reads the images
     public DrawPanel(int x, int y) {
@@ -50,7 +42,16 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null); // see javadoc for more info on the parameters
-        g.drawImage(saabImage, saabPoint.x, saabPoint.y, null);
+        for (Car car: cars) {
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+
+            if (car.getModelName().equals("Volvo240")) {
+                g.drawImage(volvoImage, x, y, null);
+            }
+            else if (car.getModelName().equals("Saab95")) {
+                g.drawImage(saabImage, x, y, null);
+            }
+        }
     }
 }
