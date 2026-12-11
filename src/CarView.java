@@ -30,6 +30,9 @@ public class CarView extends JFrame implements CarModelListener {
     JButton turboOnButton = new JButton("Saab Turbo on");
     JButton turboOffButton = new JButton("Saab Turbo off");
 
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
+
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
 
@@ -72,12 +75,14 @@ public class CarView extends JFrame implements CarModelListener {
 
         controlPanel.setLayout(new GridLayout(2, 4));
 
-        controlPanel.add(gasButton, 0);
-        controlPanel.add(turboOnButton, 1);
-        controlPanel.add(brakeButton, 2);
-        controlPanel.add(turboOffButton, 3);
-        controlPanel.add(leftButton, 4);
-        controlPanel.add(rightButton, 5);
+        controlPanel.add(gasButton);
+        controlPanel.add(turboOnButton);
+        controlPanel.add(brakeButton);
+        controlPanel.add(turboOffButton);
+        controlPanel.add(leftButton);
+        controlPanel.add(rightButton);
+        controlPanel.add(addCarButton);
+        controlPanel.add(removeCarButton);
 
         controlPanel.setPreferredSize(
                 new Dimension((X / 2) + 4, 200)
@@ -121,6 +126,14 @@ public class CarView extends JFrame implements CarModelListener {
 
         rightButton.addActionListener(e -> {
             carC.turnRight();
+        });
+
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
 
         startButton.addActionListener(e -> {

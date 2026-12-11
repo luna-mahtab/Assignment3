@@ -4,6 +4,8 @@ public class CarModel {
     private ArrayList<Car> cars = new ArrayList<>();
     private ArrayList<CarModelListener> listeners = new ArrayList<>();
 
+    private static final int MAX_CARS = 10;
+
     private final int worldWidth;
     private final int worldHeight;
 
@@ -29,7 +31,20 @@ public class CarModel {
     }
 
     void addCar(Car car) {
+        if (cars.size() >= MAX_CARS) {
+            return;
+        }
+
         cars.add(car);
+        notifyListeners();
+    }
+
+    void removeCar() {
+        if (cars.isEmpty()) {
+            return;
+        }
+
+        cars.remove(cars.size() - 1);
         notifyListeners();
     }
 
